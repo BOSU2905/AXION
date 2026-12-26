@@ -1,0 +1,124 @@
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.dayBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dayHeadingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dayTitle {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dayTitleToday {
+  color: var(--accent-sage);
+}
+
+.daySub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+}
+
+.entries li:not(:last-child) {
+  border-block-end: 1px solid color-mix(in srgb, var(--border-subtle) 55%, transparent);
+}
+
+.entryRow {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  inline-size: 100%;
+  text-align: start;
+  padding: 11px var(--space-2);
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--bg-hover) 68%, transparent);
+  }
+}
+
+.entrySelected {
+  background-color: var(--bg-selected);
+}
+
+.timeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.duration {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.entryTitle {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entrySub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.kindTag {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.kindDeepWork {
+  color: var(--accent-sage);
+  border-color: var(--accent-sage-border);
+  background-color: var(--accent-sage-soft);
+}
+
+.kindReview {
+  color: var(--accent-amber);
+  border-color: var(--accent-amber-border);
+  background-color: var(--accent-amber-soft);
+}
+
+.empty {
+  padding-block: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}

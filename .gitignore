@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build outputs & Vite caches
+dist/
+.vite/
+*.tsbuildinfo
+
+# Testing & Playwright artifacts
+coverage/
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local databases & personal data backups/exports
+*.sqlite
+*.sqlite3
+*.db
+backups/
+docs/backups/
+axion-backup-*.json

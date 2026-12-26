@@ -1,0 +1,35 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.danger {
+  color: var(--accent-danger);
+  background-color: var(--accent-danger-soft);
+  border-color: var(--accent-danger-border);
+}
+
+.amber {
+  color: var(--accent-amber);
+  background-color: var(--accent-amber-soft);
+  border-color: var(--accent-amber-border);
+}
+
+.sage {
+  color: var(--accent-sage);
+  background-color: var(--accent-sage-soft);
+  border-color: var(--accent-sage-border);
+}
+
+.muted {
+  color: var(--text-muted);
+  background-color: transparent;
+  border-color: var(--border-subtle);
+}

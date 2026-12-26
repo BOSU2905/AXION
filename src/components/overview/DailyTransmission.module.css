@@ -1,0 +1,113 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 148px;
+  padding-inline-end: 312px;
+  padding-block-end: var(--space-6);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1120px) {
+  .header {
+    padding-inline-end: 296px;
+  }
+}
+
+.metaBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.leftMeta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.metaDot {
+  color: var(--border-strong);
+  font-size: var(--text-xs);
+}
+
+.themeTag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  color: var(--accent-sage);
+  background-color: var(--accent-sage-soft);
+  border: 1px solid var(--accent-sage-border);
+}
+
+.previewTag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-disabled);
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-default);
+    color: var(--text-primary);
+  }
+}
+
+.headlineWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-inline-size: 760px;
+  margin-block-start: 4px;
+}
+
+.headline {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.05vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  color: var(--text-primary);
+}
+
+.attribution {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  letter-spacing: 0.005em;
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-block-start: 2px;
+}

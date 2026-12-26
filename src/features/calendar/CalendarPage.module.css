@@ -1,0 +1,126 @@
+.container {
+  inline-size: 100%;
+  max-inline-size: 1760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-inline-end: 312px;
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.title {
+  font-size: clamp(1.75rem, 2.2vw, 2.15rem);
+}
+
+.rangeSubtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-inline-end: 312px;
+}
+
+@media (max-width: 1180px) {
+  .header,
+  .toolbar {
+    padding-inline-end: 296px;
+  }
+}
+
+.navGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rangeLabel {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-primary);
+  min-inline-size: 152px;
+}
+
+.viewSwitcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.viewBtn {
+  padding: 5px 12px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.viewBtnActive {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* Responsive Calendar + Selected Date Layout */
+/* Compact desktop (<1280px, incl. 1080px): full-width Calendar above spacious full-width SelectedDatePanel */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.divider {
+  inline-size: 100%;
+  block-size: 1px;
+  background-color: var(--border-subtle);
+}
+
+/* Standard desktop (>=1280px, incl. 1440px): side-by-side Calendar + draggable SelectedDatePanel */
+@media (min-width: 1280px) {
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) 1px minmax(410px, 0.92fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .divider {
+    inline-size: 1px;
+    block-size: auto;
+    align-self: stretch;
+  }
+}
+
+/* Wide desktop (>=1680px, incl. 1920px): generous side-by-side Calendar + SelectedDatePanel */
+@media (min-width: 1680px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.45fr) 1px minmax(500px, 0.95fr);
+    gap: var(--space-10);
+  }
+}
+
+.mainView {
+  min-inline-size: 0;
+}

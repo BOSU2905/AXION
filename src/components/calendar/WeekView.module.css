@@ -1,0 +1,256 @@
+.weekWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  contain: layout style;
+}
+
+.headerGrid {
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+  border-block-end: 1px solid var(--border-subtle);
+  padding-block-end: var(--space-2);
+}
+
+.dayHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px var(--space-2);
+  border-radius: var(--radius-xs);
+  text-align: start;
+  transition: background-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+}
+
+.dayHeaderSelected {
+  background-color: var(--bg-selected);
+}
+
+.dayName {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dayDate {
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.dayDateToday {
+  color: var(--accent-sage);
+}
+
+.deadlinesStrip {
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.stripLabel {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-block-start: 4px;
+}
+
+.stripCell {
+  padding-inline: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-inline-size: 0;
+}
+
+.deadlinePill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-primary);
+  background-color: var(--accent-amber-soft);
+  border: 1px solid var(--accent-amber-border);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pillDot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotOverdue {
+  background-color: var(--accent-danger);
+}
+
+.dotAmber {
+  background-color: var(--accent-amber);
+}
+
+.dotSage {
+  background-color: var(--accent-sage);
+}
+
+.pillText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timelineScroll {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+}
+
+.hourLabels {
+  display: flex;
+  flex-direction: column;
+}
+
+.hourLabel {
+  block-size: 48px;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-inline-end: var(--space-2);
+  text-align: end;
+  line-height: 1;
+}
+
+.dayColumn {
+  position: relative;
+  border-inline-start: 1px solid color-mix(in srgb, var(--border-subtle) 45%, transparent);
+  block-size: 576px; /* 12 hours (08:00 - 20:00) * 48px */
+}
+
+.dayColumnSelected {
+  background-color: color-mix(in srgb, var(--bg-selected) 36%, transparent);
+}
+
+.hourLine {
+  block-size: 48px;
+  border-block-start: 1px solid color-mix(in srgb, var(--border-subtle) 45%, transparent);
+}
+
+.dropPreview {
+  position: absolute;
+  inset-inline: 3px;
+  border-radius: var(--radius-xs);
+  background-color: var(--accent-sage-soft);
+  border: 1.5px dashed var(--accent-sage);
+  pointer-events: none;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 5px;
+}
+
+.dropPreviewInvalid {
+  background-color: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
+  border-color: var(--border-strong);
+}
+
+.dropPreviewLabel {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.eventBlock {
+  position: absolute;
+  inset-inline: 3px;
+  padding: 4px 6px;
+  border-radius: var(--radius-xs);
+  background-color: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 2px solid var(--accent-sage);
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  cursor: grab;
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle),
+    opacity var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-default);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.eventBlockDragging {
+  opacity: 0.4;
+}
+
+.eventBlockSelected {
+  background-color: var(--bg-selected);
+  border-color: var(--accent-sage-border);
+}
+
+.catReview {
+  border-inline-start-color: var(--accent-amber);
+}
+
+.catMeeting {
+  border-inline-start-color: var(--text-secondary);
+}
+
+.catStudy {
+  border-inline-start-color: var(--border-strong);
+}
+
+.eventBlockTime {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.eventBlockTitle {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nowLine {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 1px;
+  background-color: var(--accent-sage);
+  pointer-events: none;
+  z-index: 3;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -3px;
+    inset-block-start: -3px;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-sage);
+  }
+}

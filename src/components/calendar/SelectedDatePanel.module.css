@@ -1,0 +1,366 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-inline-size: 0;
+  contain: layout style;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dateBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eyebrow {
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-sage);
+}
+
+.dateHeading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1.8vw, 1.7rem);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.summaryCounts {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Generous two-column layout when full-width below Calendar (<1680px) */
+.sectionsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 1px minmax(0, 1fr);
+  gap: var(--space-10);
+  align-items: start;
+}
+
+/* At >=1280px (1440px & 1920px side-by-side column), stack Scheduled & Deadlines cleanly with full width each */
+@media (min-width: 1280px) {
+  .sectionsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .sectionDivider {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .sectionsGrid {
+    grid-template-columns: minmax(0, 1.25fr) 1px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.sectionDivider {
+  inline-size: 1px;
+  align-self: stretch;
+  background-color: var(--border-subtle);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dragCaption {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.countBadge {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.list li:not(:last-child) .eventRow,
+.list li:not(:last-child) .deadlineRow {
+  border-block-end: 1px solid var(--border-subtle);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.eventRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  inline-size: 100%;
+  text-align: start;
+  padding: 14px 10px;
+  margin-inline: -10px;
+  border-radius: var(--radius-xs);
+  cursor: grab;
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    opacity var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--bg-hover) 68%, transparent);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 1.5px solid var(--accent-sage);
+    outline-offset: -1px;
+  }
+}
+
+.eventRowDragging {
+  opacity: 0.52;
+  background-color: var(--accent-sage-soft);
+  outline: 1px dashed var(--accent-sage-border);
+  outline-offset: -1px;
+}
+
+.dragHandle {
+  display: inline-flex;
+  align-items: center;
+  padding-block-start: 3px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--duration-fast) var(--ease-subtle);
+}
+
+.eventRow:hover .dragHandle {
+  color: var(--accent-sage);
+}
+
+.eventContent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.eventTopLine {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.eventTime {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent-sage);
+  white-space: nowrap;
+}
+
+.eventSeparator {
+  color: var(--border-strong);
+  font-size: var(--text-sm);
+}
+
+.eventTitle {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+  color: var(--text-primary);
+}
+
+.eventRoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.eventNotes {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-inline-size: 72ch;
+}
+
+.editHint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle);
+}
+
+.eventRow:hover .editHint {
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+/* Deadlines rows */
+.deadlineRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  inline-size: 100%;
+  text-align: start;
+  padding: 14px 10px;
+  margin-inline: -10px;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--bg-hover) 68%, transparent);
+  }
+}
+
+.deadlineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.deadlineTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.deadlineMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.emptyText {
+  padding-block: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  border-block-end: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+}
+
+/* Collapsible Upcoming Events (collapsed by default) */
+.upcomingSection {
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.upcomingToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: fit-content;
+  padding: 5px 8px;
+  margin-inline: -8px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+}
+
+.upcomingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  inline-size: 100%;
+  text-align: start;
+  padding: 11px 10px;
+  margin-inline: -10px;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--bg-hover) 62%, transparent);
+  }
+}
+
+.list li:not(:last-child) .upcomingRow {
+  border-block-end: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+}
+
+.upcomingLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.upcomingTitle {
+  font-size: var(--text-base);
+  font-weight: 450;
+  color: var(--text-primary);
+}
+
+.upcomingMeta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.upcomingTime {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

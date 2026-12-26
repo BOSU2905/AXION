@@ -1,0 +1,157 @@
+.container {
+  max-inline-size: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-block-size: 148px;
+  padding-inline-end: 312px;
+  padding-block-end: var(--space-5);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.header > * {
+  max-inline-size: 620px;
+}
+
+.title {
+  font-size: clamp(1.9rem, 2.4vw, 2.35rem);
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block-end: var(--space-8);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sectionIntro {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-inline-size: 640px;
+  line-height: 1.55;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-2);
+}
+
+.settingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settingTitle {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: 450;
+}
+
+.settingDesc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.controlGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.slider {
+  inline-size: 164px;
+  accent-color: var(--accent-sage);
+  cursor: pointer;
+}
+
+.valueLabel {
+  min-inline-size: 46px;
+  text-align: end;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.timeInput {
+  inline-size: 118px;
+}
+
+.rulesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-4);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.ruleItem {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ruleBullet {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background-color: var(--accent-sage);
+  flex-shrink: 0;
+  translate: 0 -2px;
+}
+
+.simButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.feedback {
+  font-size: var(--text-xs);
+  color: var(--accent-sage);
+}
+
+.modeGroup {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.modeBtn {
+  padding: 5px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+}
+
+.modeBtnActive {
+  background-color: var(--bg-selected);
+  border-color: var(--accent-sage-border);
+  color: var(--text-primary);
+}

@@ -1,0 +1,339 @@
+.inspector {
+  inline-size: var(--inspector-width);
+  flex-shrink: 0;
+  block-size: 100%;
+  background-color: var(--surface-inspector);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-inline-start: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: var(--z-inspector);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.checkOffset {
+  padding-block-start: 4px;
+}
+
+.titleInput {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  padding: 2px 4px;
+  margin-inline: -4px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--text-primary);
+  resize: none;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast) var(--ease-subtle),
+    background-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    border-color: var(--border-subtle);
+  }
+
+  &:focus {
+    border-color: var(--border-strong);
+    background-color: var(--bg-primary);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.segBtn {
+  padding: 6px 4px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+}
+
+.segActive {
+  background-color: var(--bg-selected);
+  border-color: var(--accent-sage-border);
+  color: var(--text-primary);
+}
+
+.segUrgent {
+  background-color: var(--accent-danger-soft);
+  border-color: var(--accent-danger-border);
+  color: var(--accent-danger);
+}
+
+.segHigh {
+  background-color: var(--accent-amber-soft);
+  border-color: var(--accent-amber-border);
+  color: var(--accent-amber);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.questToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+}
+
+.questToggleActive {
+  background-color: var(--bg-selected);
+  border-color: var(--accent-sage-border);
+  color: var(--text-primary);
+}
+
+.questLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Attachments section */
+.attachmentsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.attachAddBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-2xs);
+  color: var(--accent-sage);
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--accent-sage-soft);
+    color: var(--text-primary);
+  }
+}
+
+.attachmentList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attachmentItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 7px 9px;
+  border-radius: var(--radius-xs);
+  background-color: color-mix(in srgb, var(--bg-primary) 65%, transparent);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+}
+
+.attachmentMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.attachmentIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.attachmentText {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.attachmentLink,
+.attachmentName {
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachmentLink:hover {
+  color: var(--accent-sage);
+  text-decoration: underline;
+}
+
+.attachmentSize {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.emptyAttachments {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Reminder Milestone Schedule */
+.reminderPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.reminderSummary {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.milestoneList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.milestoneRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  background-color: color-mix(in srgb, var(--bg-primary) 60%, transparent);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+}
+
+.milestoneInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.milestoneTitle {
+  color: var(--text-primary);
+  font-weight: 450;
+}
+
+.milestoneTiming {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+.statusTag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.statusTriggered {
+  color: var(--accent-sage);
+  background-color: var(--accent-sage-soft);
+}
+
+.statusEligible {
+  color: var(--accent-amber);
+  background-color: var(--accent-amber-soft);
+}
+
+.statusScheduled,
+.statusSilent,
+.statusPassed,
+.statusCancelled {
+  color: var(--text-muted);
+  background-color: var(--bg-elevated);
+}
+
+.footer {
+  padding: var(--space-4) var(--space-5);
+  border-block-start: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.confirmGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

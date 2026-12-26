@@ -1,0 +1,94 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 11px var(--space-3);
+  border-radius: var(--radius-xs);
+  border-inline-start: 2px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--bg-hover) 72%, transparent);
+  }
+}
+
+.selected {
+  background-color: var(--bg-selected);
+  border-inline-start-color: var(--accent-sage);
+
+  &:hover {
+    background-color: var(--bg-selected);
+  }
+}
+
+.contentBtn {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.questIcon {
+  color: var(--accent-sage);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--duration-standard) var(--ease-subtle);
+}
+
+.completedTitle {
+  color: var(--text-disabled);
+  text-decoration: line-through;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.attachMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+.category {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  min-inline-size: 40px;
+  text-align: end;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-subtle);
+}
+
+.row:hover .actions,
+.row:focus-within .actions,
+.selected .actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}

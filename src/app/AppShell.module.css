@@ -1,0 +1,87 @@
+.shell {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  block-size: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.workspace {
+  position: relative;
+  z-index: var(--z-workspace);
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  margin-inline-start: var(--sidebar-collapsed-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pageScroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-8) var(--space-10) var(--space-12);
+}
+
+@media (max-width: 1399px) {
+  .pageScroll {
+    padding: var(--space-7, 28px) var(--space-8) var(--space-10);
+  }
+}
+
+@media (max-width: 1199px) {
+  .pageScroll {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+}
+
+.pageStage {
+  min-block-size: 100%;
+}
+
+.fullHeightPane {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.restorePill {
+  position: fixed;
+  inset-block-start: 18px;
+  inset-inline-end: 24px;
+  z-index: var(--z-widget);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-widget);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  box-shadow: var(--shadow-floating);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle),
+    border-color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--accent-sage-border);
+    color: var(--text-primary);
+  }
+}
+
+.restoreDot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-sage);
+}

@@ -1,0 +1,132 @@
+.host {
+  position: fixed;
+  inset-block-end: var(--space-6);
+  inset-inline-end: var(--space-6);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  inline-size: min(376px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  position: relative;
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background-color: var(--surface-toast);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-default);
+  border-inline-start: 2px solid var(--accent-sage);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-toast);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toastH1 {
+  border-inline-start-color: var(--accent-amber);
+}
+
+.toastDeadline {
+  border-inline-start-color: var(--accent-danger);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.eyebrowRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.milestoneTag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-sage);
+}
+
+.toastH1 .milestoneTag {
+  color: var(--accent-amber);
+}
+
+.toastDeadline .milestoneTag {
+  color: var(--accent-danger);
+}
+
+.simTag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.message {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block-start: 4px;
+}
+
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toastBtn {
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  background-color: color-mix(in srgb, var(--bg-secondary) 80%, transparent);
+  transition:
+    background-color var(--duration-fast) var(--ease-subtle),
+    color var(--duration-fast) var(--ease-subtle);
+
+  &:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+}
+
+.toastBtnSage {
+  border-color: var(--accent-sage-border);
+  background-color: var(--accent-sage-soft);
+  color: var(--text-primary);
+
+  &:hover {
+    border-color: var(--accent-sage);
+  }
+}
+
+.dueText {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}

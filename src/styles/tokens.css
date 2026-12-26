@@ -1,0 +1,119 @@
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Background palette */
+    --bg-primary: #17191d;
+    --bg-secondary: #1e2126;
+    --bg-elevated: #292d32;
+    --bg-hover: #30343a;
+    --bg-selected: #30352f;
+
+    /* Translucent layered surfaces */
+    --surface-sidebar: color-mix(in srgb, var(--bg-secondary) 94%, transparent);
+    --surface-inspector: color-mix(in srgb, var(--bg-secondary) 94%, transparent);
+    --surface-widget: rgba(30, 33, 38, 0.88);
+    --surface-toast: rgba(41, 45, 50, 0.95);
+    --surface-subtle: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
+
+    /* Typography palette */
+    --text-primary: #f0efe9;
+    --text-secondary: #a4a7ac;
+    --text-muted: #777d84;
+    --text-disabled: #565b62;
+
+    /* Restrained accents */
+    --accent-sage: #a3b18a;
+    --accent-amber: #d6a76a;
+    --accent-danger: #b87878;
+
+    /* Calibrated subtle accent surfaces */
+    --accent-sage-soft: color-mix(in srgb, var(--accent-sage) 13%, transparent);
+    --accent-sage-border: color-mix(in srgb, var(--accent-sage) 32%, transparent);
+    --accent-amber-soft: color-mix(in srgb, var(--accent-amber) 13%, transparent);
+    --accent-amber-border: color-mix(in srgb, var(--accent-amber) 34%, transparent);
+    --accent-danger-soft: color-mix(in srgb, var(--accent-danger) 14%, transparent);
+    --accent-danger-border: color-mix(in srgb, var(--accent-danger) 36%, transparent);
+
+    /* Calendar Soft Cell Highlight (active task deadlines) */
+    --cell-deadline-bg: rgba(163, 177, 138, 0.12);
+    --cell-deadline-border: rgba(163, 177, 138, 0.24);
+    --cell-deadline-hover: rgba(163, 177, 138, 0.18);
+    --cell-deadline-selected-bg: color-mix(
+      in srgb,
+      var(--bg-selected) 70%,
+      rgba(163, 177, 138, 0.26)
+    );
+
+    /* Borders & hairlines */
+    --border-subtle: #34383e;
+    --border-default: #45494f;
+    --border-strong: #565b62;
+
+    /* Modern sans-serif typography system */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+    /* Type scale (clear, calm, modern hierarchy) */
+    --text-2xs: 0.6875rem;   /* 11px */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.8125rem;    /* 13px */
+    --text-base: 0.875rem;   /* 14px */
+    --text-md: 0.9375rem;    /* 15px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.5rem;       /* 24px */
+    --text-2xl: 2rem;        /* 32px */
+    --text-3xl: 2.35rem;     /* 37.6px */
+
+    /* Spacing rhythm */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* Radii (crisp, non-bubbly) */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    /* Layout geometry */
+    --sidebar-collapsed-width: 68px;
+    --sidebar-expanded-width: 220px;
+    --inspector-width: 348px;
+
+    /* Motion tokens */
+    --duration-fast: 120ms;
+    --duration-standard: 180ms;
+    --duration-page: 200ms;
+    --duration-slow: 250ms;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-subtle: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    /* Subtle desktop elevation shadows */
+    --shadow-floating: 0 12px 32px rgba(8, 10, 13, 0.48), 0 2px 6px rgba(8, 10, 13, 0.32);
+    --shadow-toast: 0 10px 28px rgba(8, 10, 13, 0.52), 0 1px 4px rgba(8, 10, 13, 0.35);
+
+    /* Layering */
+    --z-particles: 0;
+    --z-workspace: 1;
+    --z-inspector: 20;
+    --z-sidebar: 30;
+    --z-widget: 40;
+    --z-popover: 50;
+    --z-toast: 60;
+
+    /* Checkbox checkmark SVG mask */
+    --icon-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+  }
+
+  @media (max-width: 1199px) {
+    :root {
+      --inspector-width: 312px;
+    }
+  }
+}
